@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>Redwood Coast Design Studio Manager</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700;800&family=Nunito:wght@400;700;800;900&display=swap" rel="stylesheet">
+<style>
+:root{
+ --cream:#fffdf7;--soft:#f4fbf8;--ink:#143226;--muted:#6b7c73;
+ --forest:#0b5138;--green:#16845f;--teal:#07899a;--aqua:#65c8c1;
+ --mint:#e5f7ef;--bluewash:#e6f7f8;--line:#cfe3da;--warn:#b45309;--danger:#b42318;
+ --shadow:0 14px 30px rgba(20,50,38,.10);--radius:24px;
+}
+*{box-sizing:border-box}
+body{margin:0;font-family:Nunito,Arial,sans-serif;color:var(--ink);background:
+ radial-gradient(circle at 12% 4%,#e5f7ef 0,transparent 28%),
+ radial-gradient(circle at 95% 0,#dff8fb 0,transparent 30%),
+ linear-gradient(180deg,#fffdf7,#f6fbf8)}
+button,input,select,textarea{font:inherit}
+.shell{display:grid;grid-template-columns:230px 1fr;min-height:100vh}
+.side{background:linear-gradient(180deg,#083d2e,#0b5138 62%,#0a4935);padding:18px 14px;color:white;position:sticky;top:0;height:100vh;overflow:auto}
+.logo{background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.14);border-radius:28px;padding:20px 12px;margin-bottom:18px;text-align:center}
+.logo .circle{width:82px;height:82px;border-radius:50%;margin:0 auto 12px;background:linear-gradient(180deg,#fff,#dff8fb);border:4px solid #fff;position:relative}
+.logo .circle:before{content:"";position:absolute;left:16px;right:16px;bottom:22px;height:12px;border-radius:50%;background:var(--teal)}
+.logo .circle:after{content:"";position:absolute;left:26px;top:18px;width:28px;height:34px;background:var(--forest);clip-path:polygon(50% 0,0 100%,100% 100%)}
+.logo h1{font-family:"Baloo 2";font-size:28px;line-height:.9;margin:0;text-transform:uppercase;letter-spacing:.5px}
+.nav{display:grid;gap:8px}
+.nav button{border:0;border-radius:18px;padding:13px 14px;background:transparent;color:white;text-align:left;font-weight:900;cursor:pointer}
+.nav button.active{background:linear-gradient(135deg,var(--teal),var(--aqua));box-shadow:0 8px 22px rgba(101,200,193,.28)}
+.content{padding:22px;max-width:1500px;width:100%;margin:0 auto}
+.hero{background:linear-gradient(135deg,#ffffff,#ecfbf7 58%,#dff8fb);border:1px solid var(--line);border-radius:32px;padding:24px 28px;display:grid;grid-template-columns:1fr auto;gap:16px;align-items:center;box-shadow:var(--shadow);margin-bottom:18px}
+.hero h2{font-family:"Baloo 2";font-size:44px;line-height:1;margin:0;color:var(--forest)}
+.hero p{margin:4px 0 0;color:var(--muted);font-weight:800}
+.quick{display:flex;gap:10px;flex-wrap:wrap;justify-content:flex-end}
+.btn{border:1px solid var(--line);border-radius:18px;background:white;color:var(--forest);font-weight:900;padding:11px 15px;cursor:pointer;box-shadow:0 4px 12px rgba(20,50,38,.05)}
+.btn.primary{background:linear-gradient(135deg,var(--green),var(--teal));color:white;border:0}
+.btn.soft{background:var(--mint)}
+.section{display:none}.section.active{display:block}
+.grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
+.card{background:rgba(255,255,255,.92);border:1px solid var(--line);border-radius:var(--radius);padding:18px;box-shadow:var(--shadow)}
+.metric{min-height:132px;background:linear-gradient(135deg,var(--forest),var(--green));color:white;overflow:hidden;position:relative}
+.metric:nth-child(2n){background:linear-gradient(135deg,var(--teal),#0a7180)}
+.metric:nth-child(3n){background:linear-gradient(135deg,#49aa7d,var(--aqua))}
+.metric small{display:block;text-transform:uppercase;font-weight:900;opacity:.95}
+.metric b{display:block;font-family:"Baloo 2";font-size:42px;line-height:1;margin-top:8px}
+.metric span{font-weight:800;opacity:.92}
+h3{font-family:"Baloo 2";font-size:29px;margin:0 0 12px;color:var(--forest);line-height:1}
+h4{font-family:"Baloo 2";font-size:22px;margin:0 0 8px;color:var(--forest)}
+.two{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(310px,.8fr);gap:14px;margin-top:14px}
+.three{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.form{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+.full{grid-column:1/-1}
+label{font-weight:900;color:var(--ink);font-size:14px}
+input,select,textarea{width:100%;padding:12px 13px;border:1px solid var(--line);border-radius:16px;background:white;margin-top:4px}
+textarea{min-height:88px;resize:vertical}
+table{width:100%;border-collapse:separate;border-spacing:0 8px}
+th{text-align:left;font-size:12px;text-transform:uppercase;color:var(--muted);padding:0 10px}
+td{background:white;border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:12px 10px;vertical-align:top}
+td:first-child{border-left:1px solid var(--line);border-radius:16px 0 0 16px}
+td:last-child{border-right:1px solid var(--line);border-radius:0 16px 16px 0}
+.badge{display:inline-block;padding:6px 10px;border-radius:999px;font-size:12px;font-weight:900;background:var(--bluewash);color:var(--teal);margin:2px}
+.badge.good{background:var(--mint);color:var(--forest)}
+.badge.warn{background:#fff7ed;color:var(--warn)}
+.badge.danger{background:#fee4e2;color:var(--danger)}
+.rowbtn{border:0;border-radius:13px;padding:8px 10px;background:var(--teal);color:white;font-weight:900;margin:2px;cursor:pointer}
+.rowbtn.good{background:var(--green)}.rowbtn.danger{background:#fff;border:1px solid var(--line);color:var(--danger)}
+.size-grid{display:grid;grid-template-columns:repeat(7,minmax(86px,1fr));gap:8px}
+.size-row{background:var(--soft);border:1px solid var(--line);border-radius:16px;padding:8px}
+.size-row b{display:block;text-align:center}.size-row input{text-align:center;margin-top:6px;padding:8px}
+.flow{display:grid;gap:10px}.task{display:flex;align-items:center;justify-content:space-between;gap:10px;background:white;border:1px solid var(--line);border-radius:18px;padding:12px}
+.columns{display:grid;grid-template-columns:repeat(5,minmax(210px,1fr));gap:12px;overflow:auto}
+.col{background:linear-gradient(180deg,#fff,#f3fbf8);border:1px solid var(--line);border-radius:22px;padding:12px;min-height:230px}
+.ticket{background:white;border:1px solid var(--line);border-radius:18px;padding:12px;margin:8px 0}
+.invoice-layout{display:grid;grid-template-columns:minmax(0,1fr) 440px;gap:14px}
+.invoice-paper{background:white;border:1px solid var(--line);border-radius:24px;padding:28px;box-shadow:var(--shadow);color:#111}
+.invoice-head{display:grid;grid-template-columns:1fr auto;gap:20px}
+.invoice-brand{font-family:"Baloo 2";font-size:38px;line-height:.95;color:#111;text-transform:uppercase}.invoice-word{font-family:"Baloo 2";font-size:34px;color:var(--teal);text-transform:uppercase}
+.invoice-table{border-collapse:collapse;border-spacing:0;margin-top:28px}.invoice-table th{background:#277d86;color:#111;border:2px solid #111;font-family:"Baloo 2";font-size:17px;text-align:center;padding:7px}.invoice-table td{border:2px solid #111;border-radius:0;background:#fff;padding:8px}
+.print-area,.modal{display:none}.modal.open{display:block;position:fixed;inset:0;background:rgba(20,50,38,.45);z-index:50;overflow:auto;padding:18px}.modal-card{max-width:980px;margin:20px auto;background:#fff;border-radius:28px;padding:18px}
+@media(max-width:1150px){.grid{grid-template-columns:repeat(2,1fr)}.two,.invoice-layout{grid-template-columns:1fr}.size-grid{grid-template-columns:repeat(4,1fr)}}
+@media(max-width:800px){.shell{grid-template-columns:1fr}.side{position:static;height:auto}.content{padding:14px}.hero{grid-template-columns:1fr}.quick{justify-content:flex-start}.form,.three{grid-template-columns:1fr}.columns{grid-template-columns:1fr}.size-grid{grid-template-columns:repeat(2,1fr)}}
+@media print{body *{visibility:hidden}.print-area,.print-area *{visibility:visible}.print-area{display:block;position:absolute;left:0;top:0;width:100%;background:white;padding:10px}.invoice-paper{box-shadow:none;border:0;border-radius:0}}
+</style>
+</head>
+<body>
+<div class="shell">
+<aside class="side">
+  <div class="logo"><div class="circle"></div><h1>Redwood<br>Coast<br>Design</h1></div>
+  <div class="nav" id="nav"></div>
+</aside>
+<div class="content">
+  <div class="hero">
+    <div><h2 id="pageTitle">Studio Dashboard</h2><p>Orders, inventory, invoices, and production in one happy workspace.</p></div>
+    <div class="quick">
+      <button class="btn primary" onclick="show('orders')">New Order</button>
+      <button class="btn soft" onclick="show('inventory')">Add Inventory</button>
+      <button class="btn soft" onclick="show('invoices')">Invoices</button>
+    </div>
+  </div>
+  <section id="today" class="section"></section>
+  <section id="orders" class="section"></section>
+  <section id="invoices" class="section"></section>
+  <section id="production" class="section"></section>
+  <section id="inventory" class="section"></section>
+  <section id="customers" class="section"></section>
+  <section id="artwork" class="section"></section>
+  <section id="teamstores" class="section"></section>
+  <section id="reports" class="section"></section>
+  <section id="backup" class="section"></section>
+</div>
+</div>
+<div class="print-area" id="printArea"></div><div class="modal" id="modal"></div>
+<script>
+const tabs=[['today','Today'],['orders','Orders'],['invoices','Invoices'],['production','Production'],['inventory','Inventory'],['customers','Customers'],['artwork','Artwork'],['teamstores','Team Stores'],['reports','Reports'],['backup','Backup']];
+const statuses=['New','Waiting for Garments','Waiting for Transfers','Ready to Press','Pressing Today','Quality Check','Ready for Pickup','Completed','Picked Up'];
+const sizes=['YXS','YS','YM','YL','YXL','AXS','AS','AM','AL','AXL','2XL','3XL','4XL','5XL'];
+let db=JSON.parse(localStorage.getItem('rcd_bubbly_flow_app')||'{}');
+const defaults={orders:[],customers:[],inventory:[],artwork:[],teamstores:[],invoices:[],payments:[],tasks:[],brain:''};
+db={...defaults,...db};
+const uid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,7);
+const save=()=>{localStorage.setItem('rcd_bubbly_flow_app',JSON.stringify(db));renderAll()};
+const n=x=>Number(x||0), money=x=>'$'+n(x).toFixed(2), esc=s=>String(s??'').replace(/[&<>"']/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m]));
+document.getElementById('nav').innerHTML=tabs.map(t=>`<button id="tab-${t[0]}" onclick="show('${t[0]}')">${t[1]}</button>`).join('');
+function show(id){document.querySelectorAll('.section').forEach(s=>s.classList.remove('active'));document.querySelectorAll('.nav button').forEach(b=>b.classList.remove('active'));document.getElementById(id).classList.add('active');document.getElementById('tab-'+id).classList.add('active');document.getElementById('pageTitle').textContent=tabs.find(t=>t[0]===id)?.[1]||'Studio';renderAll(false)}
+function fd(f){return Object.fromEntries(new FormData(f).entries())}
+function sizeBox(prefix,rows=[]){let map={};rows.forEach(r=>map[r.size]=r.qty);return `<div class="full"><label>Sizes & Quantities</label><div class="size-grid">${sizes.map(s=>`<div class="size-row"><b>${s}</b><input name="${prefix}_${s}" type="number" min="0" value="${map[s]||''}" placeholder="0"></div>`).join('')}</div></div>`}
+function getSizes(form,prefix){return sizes.map(s=>({size:s,qty:n(form[`${prefix}_${s}`]?.value)})).filter(r=>r.qty>0)}
+function customerOptions(){return `<option value="">Select customer</option>${db.customers.map(c=>`<option>${esc(c.name)}</option>`).join('')}<option value="__new__">+ Add new customer</option>`}
+function toggleNew(v){['newCust','newContact','newPhone','newEmail'].forEach(id=>{let e=document.getElementById(id); if(e)e.style.display=v==='__new__'?'block':'none'})}
+function calcOrder(o){o.qty=(o.sizes||[]).reduce((a,r)=>a+n(r.qty),0);o.subtotal=o.qty*n(o.unitPrice);o.tax=+(o.subtotal*n(o.taxRate||0.0975)).toFixed(2);o.total=+(o.subtotal+o.tax).toFixed(2);return o}
+function addOrder(e){e.preventDefault();let o=fd(e.target);if(o.customer==='__new__'){o.customer=o.newCustomer;if(!o.customer)return alert('Add customer name');db.customers.push({id:uid(),name:o.customer,contact:o.contact,phone:o.phone,email:o.email,notes:''})}if(!o.customer)return alert('Choose customer');let rows=getSizes(e.target,'qty');if(!rows.length)return alert('Add at least one size quantity');o.id=uid();o.sizes=rows;o.status=o.status||'New';calcOrder(o);db.orders.push(o);e.target.reset();save();show('today')}
+function orderForm(){return `<form class="form" onsubmit="addOrder(event)">
+<label>Customer<select name="customer" onchange="toggleNew(this.value)">${customerOptions()}</select></label>
+<label id="newCust" style="display:none">New Customer<input name="newCustomer"></label>
+<label id="newContact" style="display:none">Contact<input name="contact"></label>
+<label id="newPhone" style="display:none">Phone<input name="phone"></label>
+<label id="newEmail" style="display:none">Email<input name="email"></label>
+<label>Product / Job<input name="item" placeholder="Hoodies, shirts, jackets..."></label>
+<label>Color<input name="color"></label>
+<label>Unit Price<input name="unitPrice" type="number" step=".01"></label>
+<label>Due Date<input name="due" type="date"></label>
+<label>Status<select name="status">${statuses.map(s=>`<option>${s}</option>`).join('')}</select></label>
+<label>Deposit Paid<input name="paid" type="number" step=".01"></label>
+${sizeBox('qty')}
+<label class="full">Notes<textarea name="notes"></textarea></label>
+<div class="full actions"><button class="btn primary">Create Order</button></div></form>`}
+function orderTable(rows=db.orders){if(!rows.length)return '<p class="muted">No orders yet.</p>';return `<table><thead><tr><th>Customer</th><th>Order</th><th>Sizes</th><th>Status</th><th>Total</th><th>Actions</th></tr></thead><tbody>${rows.slice().reverse().map(o=>`<tr><td><b>${esc(o.customer)}</b><br><span class="muted">Due ${esc(o.due||'not set')}</span></td><td>${esc(o.item)}<br><span class="muted">${esc(o.color||'')}</span></td><td>${(o.sizes||[]).map(r=>`<span class="badge">${r.size} × ${r.qty}</span>`).join(' ')}</td><td><span class="badge ${o.status==='Completed'?'good':o.status?.includes('Waiting')?'warn':''}">${esc(o.status)}</span></td><td>${money(o.total||o.subtotal)}</td><td><button class="rowbtn good" onclick="editOrder('${o.id}')">Edit</button><button class="rowbtn" onclick="makeInvoice('${o.id}')">Invoice</button><button class="rowbtn" onclick="nextStep('${o.id}')">Next</button><button class="rowbtn danger" onclick="remove('orders','${o.id}')">Delete</button></td></tr>`).join('')}</tbody></table>`}
+function nextStep(id){let o=db.orders.find(x=>x.id===id);let i=statuses.indexOf(o.status);o.status=statuses[Math.min(statuses.length-1,i+1)];save()}
+function editOrder(id){let o=db.orders.find(x=>x.id===id);document.getElementById('modal').innerHTML=`<div class="modal-card"><h3>Edit Order</h3><form class="form" onsubmit="saveOrderEdit(event,'${id}')"><label>Customer<input name="customer" value="${esc(o.customer)}"></label><label>Product / Job<input name="item" value="${esc(o.item)}"></label><label>Color<input name="color" value="${esc(o.color||'')}"></label><label>Unit Price<input name="unitPrice" type="number" step=".01" value="${esc(o.unitPrice||'')}"></label><label>Due<input name="due" type="date" value="${esc(o.due||'')}"></label><label>Status<select name="status">${statuses.map(s=>`<option ${o.status===s?'selected':''}>${s}</option>`).join('')}</select></label>${sizeBox('edit',o.sizes||[])}<label class="full">Notes<textarea name="notes">${esc(o.notes||'')}</textarea></label><div class="full actions"><button class="btn primary">Save</button><button class="btn" type="button" onclick="closeModal()">Cancel</button></div></form></div>`;document.getElementById('modal').classList.add('open')}
+function saveOrderEdit(e,id){e.preventDefault();let o=db.orders.find(x=>x.id===id),d=fd(e.target),rows=getSizes(e.target,'edit');Object.assign(o,d);o.sizes=rows;calcOrder(o);closeModal();save()}
+function closeModal(){document.getElementById('modal').classList.remove('open');document.getElementById('modal').innerHTML=''}
+function makeInvoice(orderId){let o=db.orders.find(x=>x.id===orderId);let inv=db.invoices.find(i=>i.orderId===orderId);if(!inv){inv={id:uid(),orderId,number:(db.invoices.length?Math.max(...db.invoices.map(i=>n(i.number)))+1:523),date:new Date().toISOString().slice(0,10),status:'Draft'};db.invoices.push(inv)}save();show('invoices')}
+function currentInv(){if(db.invoices.length)return db.invoices[db.invoices.length-1];let sample={id:'sample',customer:'Sample Customer',item:'Jackets',color:'Black',unitPrice:45,due:'2026-07-01',status:'Ready for Pickup',sizes:[{size:'YS',qty:1},{size:'YM',qty:1},{size:'YL',qty:1},{size:'AS',qty:1},{size:'AM',qty:1},{size:'AL',qty:1}],paid:0,notes:'Sample invoice preview'};calcOrder(sample);if(!db.orders.find(o=>o.id==='sample'))db.orders.push(sample);return {id:'sampleinv',orderId:'sample',number:523,date:'2026-06-17',status:'Draft'}}
+function invOrder(inv){return db.orders.find(o=>o.id===inv.orderId)||{}}
+function payments(inv){return db.payments.filter(p=>p.invoiceId===inv.id)}
+function paid(inv){return payments(inv).reduce((a,p)=>a+n(p.amount),0)}
+function bal(inv){let o=invOrder(inv);return +(n(o.total)-paid(inv)).toFixed(2)}
+function invoicePaper(inv){let o=invOrder(inv), qty=(o.sizes||[]).reduce((a,r)=>a+r.qty,0);return `<div class="invoice-paper"><div class="invoice-head"><div><div class="invoice-brand">Redwood Coast Design</div><div style="margin-top:42px"><b>Bill To:</b><br>${esc(o.customer||'')}</div></div><div><div class="invoice-word">Invoice</div><div style="margin-top:42px;text-align:right"><b>DATE:</b> ${esc(inv.date)}<br><b>INVOICE:</b> ${esc(inv.number)}<br><b>FOR:</b> <i>${esc(o.item||'')}</i></div></div></div><table class="invoice-table"><thead><tr><th>Description</th><th>Price</th><th>Qty</th><th>Amount Due</th></tr></thead><tbody><tr><td>${esc(o.item||'')}</td><td>${money(o.unitPrice)}</td><td style="text-align:center">${qty}</td><td style="text-align:right">${money(o.subtotal)}</td></tr><tr><td></td><td></td><td style="text-align:center;font-weight:900">Tax</td><td style="text-align:right">${money(o.tax)}</td></tr><tr><td></td><td></td><td style="text-align:center;font-weight:900">Total</td><td style="text-align:right;font-weight:900">${money(o.total)}</td></tr></tbody></table></div>`}
+function printInv(id){let inv=db.invoices.find(i=>i.id===id)||currentInv();document.getElementById('printArea').innerHTML=invoicePaper(inv);window.print()}
+function recordPay(id){let inv=db.invoices.find(i=>i.id===id)||currentInv();let amt=prompt('Payment amount:',bal(inv));if(amt===null)return;db.payments.push({id:uid(),invoiceId:inv.id,date:new Date().toISOString().slice(0,10),amount:n(amt)});save()}
+function renderToday(){let due=db.orders.filter(o=>!['Completed','Picked Up'].includes(o.status)).slice(-5);let revenue=db.orders.reduce((a,o)=>a+n(o.total),0);document.getElementById('today').innerHTML=`<div class="grid"><div class="card metric"><small>Open Orders</small><b>${db.orders.filter(o=>!['Completed','Picked Up'].includes(o.status)).length}</b><span>Active jobs</span></div><div class="card metric"><small>Revenue</small><b>${money(revenue)}</b><span>All orders</span></div><div class="card metric"><small>Invoices</small><b>${db.invoices.length}</b><span>Created</span></div><div class="card metric"><small>Ready Pickup</small><b>${db.orders.filter(o=>o.status==='Ready for Pickup').length}</b><span>Waiting</span></div></div><div class="two"><div class="card"><h3>Today's Flow</h3><div class="flow">${due.map(o=>`<div class="task"><div><b>${esc(o.customer)}</b><br><span class="muted">${esc(o.item)} — ${esc(o.status)}</span></div><button class="rowbtn" onclick="nextStep('${o.id}')">Next</button></div>`).join('')||'<p class="muted">No open tasks yet.</p>'}</div></div><div class="card"><h3>Brain Dump</h3><textarea oninput="db.brain=this.value;localStorage.setItem('rcd_bubbly_flow_app',JSON.stringify(db))" placeholder="Drop reminders here...">${esc(db.brain||'')}</textarea></div></div>`}
+function renderOrders(){document.getElementById('orders').innerHTML=`<div class="two"><div class="card"><h3>Create Order</h3>${orderForm()}</div><div class="card"><h3>Order Tips</h3><p>Use size boxes for each apparel order. Edit anytime, then create an invoice when ready.</p><p class="muted">Workflow: Order → Production → Invoice → Payment → Pickup.</p></div></div><div class="card" style="margin-top:14px"><h3>All Orders</h3>${orderTable()}</div>`}
+function renderInvoices(){let inv=currentInv(),o=invOrder(inv),pays=payments(inv);document.getElementById('invoices').innerHTML=`<div class="invoice-layout"><div><div class="card"><h3>Invoice #${esc(inv.number)}</h3><div class="three"><div><b>Customer</b><br>${esc(o.customer)}</div><div><b>Status</b><br><span class="badge">${esc(inv.status)}</span></div><div><b>Balance Due</b><br><b style="font-size:24px;color:var(--teal)">${money(bal(inv))}</b></div></div><div class="actions"><button class="btn primary" onclick="printInv('${inv.id}')">Print / Save PDF</button><button class="btn" onclick="recordPay('${inv.id}')">Record Payment</button><button class="btn" onclick="editOrder('${o.id}')">Edit Order</button></div></div><div class="card" style="margin-top:14px"><h3>Order Items</h3>${orderTable([o])}</div><div class="card" style="margin-top:14px"><h3>Payment History</h3>${pays.length?pays.map(p=>`<p>${esc(p.date)} — ${money(p.amount)}</p>`).join(''):'<p class="muted">No payments recorded.</p>'}</div></div><div>${invoicePaper(inv)}</div></div>`}
+function renderProduction(){document.getElementById('production').innerHTML=`<div class="columns">${statuses.slice(0,8).map(s=>`<div class="col"><h4>${s}</h4>${db.orders.filter(o=>o.status===s).map(o=>`<div class="ticket"><b>${esc(o.customer)}</b><br>${esc(o.item)}<div class="actions"><button class="rowbtn" onclick="nextStep('${o.id}')">Next</button></div></div>`).join('')||'<p class="muted">Nothing here.</p>'}</div>`).join('')}</div>`}
+function renderInventory(){let cats=['Garments','DTF Transfers','HTV Vinyl','Supplies'];document.getElementById('inventory').innerHTML=`<div class="card"><h3>Add Inventory</h3><form class="form" onsubmit="addInv(event)"><label>Category<select name="category">${cats.map(c=>`<option>${c}</option>`).join('')}</select></label><label>Item<input name="item"></label><label>Color / Type<input name="color"></label><label>Size<input name="size"></label><label>Quantity<input name="qty" type="number" step=".01"></label><label>Cost<input name="cost" type="number" step=".01"></label><label>Location<input name="location"></label><label>Low Alert<input name="low" type="number" step=".01"></label><label class="full">Notes<textarea name="notes"></textarea></label><div class="full"><button class="btn primary">Add Inventory</button></div></form></div><div class="card" style="margin-top:14px"><h3>Inventory Log</h3>${table('inventory')}</div>`}
+function addInv(e){e.preventDefault();let x=fd(e.target);x.id=uid();db.inventory.push(x);e.target.reset();save()}
+function table(col){let rows=db[col]||[];if(!rows.length)return '<p class="muted">No items yet.</p>';let keys=[...new Set(rows.flatMap(Object.keys))].filter(k=>k!=='id');return `<table><thead><tr>${keys.map(k=>`<th>${k}</th>`).join('')}<th>Actions</th></tr></thead><tbody>${rows.map(r=>`<tr>${keys.map(k=>`<td>${esc(r[k])}</td>`).join('')}<td><button class="rowbtn danger" onclick="remove('${col}','${r.id}')">Delete</button></td></tr>`).join('')}</tbody></table>`}
+function remove(col,id){if(confirm('Delete this?')){db[col]=db[col].filter(x=>x.id!==id);save()}}
+function simpleScreen(id,col,title,fields){document.getElementById(id).innerHTML=`<div class="card"><h3>${title}</h3><form class="form" onsubmit="addSimple(event,'${col}')">${fields.map(f=>`<label class="${f.textarea?'full':''}">${f.label}${f.textarea?`<textarea name="${f.name}"></textarea>`:`<input name="${f.name}" type="${f.type||'text'}">`}</label>`).join('')}<div class="full"><button class="btn primary">Add</button></div></form></div><div class="card" style="margin-top:14px">${table(col)}</div>`}
+function addSimple(e,col){e.preventDefault();let x=fd(e.target);x.id=uid();db[col].push(x);e.target.reset();save()}
+function renderReports(){let rev=db.orders.reduce((a,o)=>a+n(o.total),0), paidTotal=db.payments.reduce((a,p)=>a+n(p.amount),0);document.getElementById('reports').innerHTML=`<div class="grid"><div class="card metric"><small>Revenue</small><b>${money(rev)}</b><span>All orders</span></div><div class="card metric"><small>Paid</small><b>${money(paidTotal)}</b><span>Payments</span></div><div class="card metric"><small>Orders</small><b>${db.orders.length}</b><span>Total</span></div><div class="card metric"><small>Customers</small><b>${db.customers.length}</b><span>Saved</span></div></div>`}
+function renderBackup(){document.getElementById('backup').innerHTML=`<div class="card"><h3>Backup & Data</h3><div class="actions"><button class="btn primary" onclick="backup()">Download Backup</button><label class="btn">Import Backup<input type="file" accept=".json" style="display:none" onchange="importData(this)"></label><button class="btn" onclick="if(confirm('Clear all app data?')){localStorage.removeItem('rcd_bubbly_flow_app');location.reload()}">Clear Data</button></div><p class="muted">Data saves on this device/browser. Download backups often.</p></div>`}
+function backup(){let a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(db,null,2)],{type:'application/json'}));a.download='redwood-coast-design-backup.json';a.click()}
+function importData(i){let f=i.files[0];if(!f)return;let r=new FileReader();r.onload=()=>{db=JSON.parse(r.result);save()};r.readAsText(f)}
+function renderAll(){renderToday();renderOrders();renderInvoices();renderProduction();renderInventory();simpleScreen('customers','customers','Customers',[{label:'Name / Team',name:'name'},{label:'Contact',name:'contact'},{label:'Phone',name:'phone'},{label:'Email',name:'email'},{label:'Notes',name:'notes',textarea:true}]);simpleScreen('artwork','artwork','Artwork Library',[{label:'Design',name:'design'},{label:'Team / School',name:'team'},{label:'File Link / Location',name:'link'},{label:'Notes',name:'notes',textarea:true}]);simpleScreen('teamstores','teamstores','Team Stores',[{label:'Team Store',name:'team'},{label:'Organizer',name:'organizer'},{label:'Close Date',name:'close',type:'date'},{label:'Revenue',name:'revenue',type:'number'},{label:'Profit',name:'profit',type:'number'},{label:'Notes',name:'notes',textarea:true}]);renderReports();renderBackup()}
+show('today');
+</script>
+</body>
+</html>
